@@ -140,6 +140,7 @@ function open(state,modal,incoming,host){
     let content='<div class="dockSwitch">'
     if(incoming)content+=btn('back','← 返回预演','link')
     if(!pending){
+      if(h.known)content+=btn('recall','核对批次追回','outline')
       if(!demo)content+=select('docket','交接批次',s.docks.map((x,i)=>[i,x.id+' · '+x.vendor+' · 待办 '+D.summary(s,x).pending+' 筐']))
       if(demo)content+=btn('reset',I('reset',14)+'复位演练','outline')
       if(!demo||state.docks?.length)content+=btn('mode',demo?'当前台账':'分车演练','link')
@@ -204,6 +205,11 @@ function open(state,modal,incoming,host){
       try{
         if(cmd==='back')return incoming.back()
         if(cmd==='plan')return host.plan()
+        if(cmd==='recall'){
+          const held=h.rows.reduce((sum,r)=>sum+(r.state==='已回执'&&r.line.receipt.zone==='隔离区'?r.line.qty:0),0)
+          return window.ylOpenTrial({batch:h.known,hold:held,sent:'',back:''},
+            (demo?'分车演练':'到货交接')+' · '+d.id+' · 仅核已记实到 '+h.known+' 筐，未确认 '+h.missing+' 筐未计。仅计有效隔离回执。按相同去向顺序补发出、追回量，用逗号分隔。未发出请各填 0。')
+        }
         if(cmd==='download'){
           R.saveFile(new Blob(['\ufeff',D.text(s,d,demo?'分车演练':'本机台账')],{type:'text/plain;charset=utf-8'}),'到货交接-'+d.id+'.txt')
           return
