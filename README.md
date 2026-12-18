@@ -2,6 +2,18 @@
 
 [永联黑客松 · 19 项目录](https://github.com/cuic19053-hue/yonglian-ai-hackathon#projects) · [启动与演示](启动说明.md)
 
+## 演示视频
+
+**[▶ 观看演示 · 01:20](https://raw.githubusercontent.com/cuic19053-hue/yl-quality/main/media/demo.mp4)**　一百筐货，先追哪一处？
+
+[![点击观看 02 批次追溯与准入复审 的演示视频](media/cover.jpg)](https://raw.githubusercontent.com/cuic19053-hue/yl-quality/main/media/demo.mp4)
+
+00:00 查到货批次　·　00:33 分开两本账　·　00:59 确定追查顺序
+
+1080p · 中文合成旁白与字幕 · 合成业务样例　[视频文件](https://github.com/cuic19053-hue/yl-quality/blob/main/media/demo.mp4) · [SRT 字幕](media/demo.zh-CN.srt)
+
+## 动手试算
+
 **02 · 批次追回后还有多少在外**　打开项目后按 Alt + T。补齐三个去向的追回量并隔离原库内剩余 40 筐。
 
 合成样例核对　待追 12 筐、待隔离 5 筐分别归零。数量相符后仍需品控确认。试算可导出并在本机复算，不改写业务单据。
